@@ -20,7 +20,7 @@ Private memory lives in `.spawn/` in a dedicated planning workspace or `.spawn/<
 - `STATE.md` keeps the current milestone, active handoff and task status, verification scope and next action.
 - `DECISIONS.md` keeps consequential decisions under searchable headings.
 
-Codex can reuse compatible private notes and create these files gradually. Ask `$spawn Initialise project memory for this game from the current plan and relevant evidence.` to start explicitly. During authorised work, Codex updates notes at meaningful checkpoints so a new chat can pick up from them. Explicit read-only work leaves memory untouched. Small requests use only the context they need, and saved-world reviews still fetch the verified Git ref before relying on prior findings. See the [project memory workflow](spawn/references/project-memory.md) for storage, retrieval and freshness rules.
+Codex can reuse compatible private notes and create these files gradually. Ask `$spawn Initialise project memory for this game from the current plan and relevant evidence.` to start explicitly. During authorised work, Codex updates the relevant checkpoint in place so a new chat can pick up current status, including creator holds. Explicit read-only work leaves memory untouched. Routine progress can use recorded state alone, and saved-world reviews still fetch the verified Git ref. See the [project memory workflow](spawn/references/project-memory.md) for storage, retrieval and freshness rules.
 
 ## Install and update
 

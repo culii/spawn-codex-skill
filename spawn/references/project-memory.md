@@ -12,29 +12,34 @@ Derive paths from validated directory components and check resolved destinations
 
 ## Choose what to read
 
-Reuse still-applicable context from this chat. Look up direct paths and search by heading, system or handoff ID. Treat a missing file as a cue to use the smallest relevant existing source and continue.
+Start with the matching row and reuse context already established in this chat. Honour applicable `AGENTS.md` requirements. If a memory file is missing, use the smallest relevant existing source.
 
 | Request | Starting context |
 | --- | --- |
 | Standalone concept or one-off offline prompt | Supplied brief |
-| Existing game design | Relevant stable facts and decision headings |
-| Resume development | Current milestone and active tasks in state, plus essential project facts |
-| Savi has finished | Matching active handoff, linked acceptance checks and targeted saved Git evidence |
-| Specific bug | Affected state and implementation |
-| GDD milestone | Current milestone and applicable GDD sections |
-| Progress summary | Recorded state with its verification scope, refreshed when requested or needed for accuracy |
+| Progress enquiry | Relevant `STATE.md` entry and its recorded verification scope |
+| Resume development | Current milestone and relevant active tasks in `STATE.md`, plus essential facts from `PROJECT.md` |
+| Brainstorm for an existing game | Relevant `PROJECT.md` facts and applicable `DECISIONS.md` headings and entries. Consult specific gameplay or challenge sections as needed to avoid duplicating existing content or conflicting with established design |
+| Design question | Matching design decisions and relevant linked documentation sections as needed |
+| Savi has finished | Matching active checkpoint, relevant acceptance checks and [targeted saved Git evidence](verification.md#read-the-saved-change-first) |
+| Implementation or bug fix | Applicable project instructions, relevant architecture, affected source files and any task state that governs the work |
+| GDD planning | Current milestone and relevant GDD sections |
 
-Read the relevant slice before expanding to supporting docs or code. Avoid loading the full GDD, source tree, handoff history or decision log as routine setup.
+Stop retrieving and proceed once the available context reliably answers the request and covers required checks. Expand only to resolve a specific missing fact, ambiguity, dependency or verification requirement. Use direct paths and search by heading, system or handoff ID. Open only the sections needed, especially when memory already covers the rest.
+
+When resuming or recommending next steps, carry forward applicable creator decisions, including pauses, deferrals, rejected ideas, manual responsibilities and approval dependencies. If the current entry references a decision or leaves authority unclear, consult the relevant decision entry. Acknowledge any relevant hold and its recorded resumption condition. Work can remain outstanding while it is on hold. Resume or recommend it as an immediate next action only when the hold has been lifted for that scope. Apply later explicit creator instructions that change the decision.
 
 ## Keep a compact record
 
 Initialise memory when explicitly requested or when a useful development checkpoint is reached and project-local writing is in scope. Start existing games from relevant docs, known chat context and verified evidence. Establish notes progressively for new games. Create only files that help now and leave unknown facts open.
 
 - **PROJECT.md** holds stable facts. Include the game and canonical world, checkout and verified credential-free Git target, engine and tooling, core loop, architecture, document pointers and creator preferences where known. Update when these facts change. Aim for roughly 300–500 words when warranted.
-- **STATE.md** holds the current position. Use headings for the milestone and active tasks, with stable task or handoff IDs. Capture expected outcomes, dependencies, blockers, creator playtesting and the next action and owner. Include the baseline where available and the last verified revision or snapshot with scope and evidence. For Savi work keep the note path, transfer status and links to the brief or acceptance checks. Keep detailed implementation reports in the shared tracked handoff note. Aim for roughly 200–400 words for routine projects.
+- **STATE.md** holds the current position. Use headings for the milestone and active tasks, with stable task or handoff IDs. Capture expected outcomes, dependencies, blockers, creator-owned checks, and the next actionable step and owner, if any. Record creator holds at the scope they affect, including any stated resumption condition. Include the baseline where available and the last verified revision or snapshot with scope and evidence. For Savi work keep the note path, transfer status and links to the brief or acceptance checks. Keep detailed implementation reports in the shared tracked handoff note. Aim for roughly 200–400 words for routine projects.
 - **DECISIONS.md** holds lasting design or technical choices. Use a searchable heading per decision, such as `## Round reset — restore pickups from scene defaults`. Record the choice, rationale, affected systems, useful references and any superseding decision. Read only matching entries and their relevant successors.
 
-Update at meaningful transitions such as an agreed milestone, prepared or confirmed transfer, verified handoff, consequential choice, implementation checkpoint, issue resolution or creator playtest result. Batch related changes and consolidate obsolete state. Preserve active work, including tasks owned by other workers. A prepared prompt stays prepared until transfer is confirmed by the creator or other evidence. Track transfer separately from reported completion and independent verification.
+Update at meaningful transitions such as an agreed milestone, prepared or confirmed transfer, verified handoff, consequential choice (including a creator pause or deferral), implementation checkpoint, issue resolution or creator playtest result. Batch related changes. A prepared prompt stays prepared until transfer is confirmed by the creator or other evidence. Track transfer separately from reported completion and independent verification.
+
+Revise the matching entry in place. Reconcile superseded wording throughout the entry and in any affected milestone summary, including the next action, so each reflects the same current position. For example, if the creator defers manual playtesting, replace any superseded language that still treats confirmation or playtesting as the next step. Keep valid historical evidence with its revision and scope. Preserve unrelated active tasks, including work owned by other workers. Keep each fact in its owning file and link to existing detail where needed.
 
 Before editing, reread the current relevant sections and compare with what the chat used. Apply a focused patch against current text and verify the edited sections. If the patch conflicts or someone updated the same task, reread and reconcile using the latest evidence. Where the conflict cannot be resolved, preserve the newer entry and put the unresolved finding in the reply. Keep each file readable on its own if an update stops partway through.
 
@@ -44,4 +49,6 @@ Honour read-only, planning-only and prompt-only scope. Update notes during plann
 
 Game source and observable behaviour establish implementation. The GDD establishes design intent. Savi's shared note records reported results. Project memory supplies stable context, the last recorded development position and relevant decision rationale. Current creator instructions govern scope, assignments and authority for external actions.
 
-Treat memory as potentially stale. Reuse prior findings for the same target and revision within their recorded scope when relevant inputs are unchanged. Check affected working-tree changes for local work. For saved-world reviews, follow the [verified fetch](spawn-development.md#fetch-the-verified-git-ref) to establish remote freshness and label any cached fallback. If the revision changed, compare the recorded revision to the current one and inspect only changed evidence relevant to the task, including affected bindings and dependencies. If a comparison is unavailable, inspect the current evidence needed for the task. Distinguish confirmed, reported, proposed and unresolved details. Reconcile contradictions in memory when writing is authorised.
+For ordinary progress enquiries and brainstorming, use recorded project knowledge. Check the remote only if the creator asks for current remote verification or freshness materially affects the answer. Describe recorded status as such and identify the revision or scope of fresh verification when performed.
+
+Reuse prior findings for the same target and revision within their recorded scope when relevant inputs are unchanged. Check affected working-tree changes for local work. For saved-world reviews, including Savi completion, follow the [verified fetch](spawn-development.md#fetch-the-verified-git-ref) and label any cached fallback. Follow the [implementation and delivery workflow](spawn-development.md#implement-and-deliver) for required Git and validation checks. If the revision changed, compare it to the recorded revision and inspect changed evidence relevant to the task, including affected bindings and dependencies. If a comparison is unavailable, inspect the current evidence needed for the task. Distinguish confirmed, reported, proposed and unresolved details. Reconcile contradictions in memory when writing is authorised.
