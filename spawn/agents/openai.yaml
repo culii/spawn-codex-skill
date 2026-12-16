@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spawn"
+  short_description: "Develop original games on Spawn.co"
+  default_prompt: "Use $spawn to plan the next playable milestone for my Spawn game."

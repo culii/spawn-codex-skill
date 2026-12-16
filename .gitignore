@@ -1,0 +1,9 @@
+# Local validation and installed skill copies
+/.skill-validation/
+/.agents/skills/spawn/
+
+# Editor and OS files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
