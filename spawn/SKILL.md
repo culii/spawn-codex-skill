@@ -5,7 +5,7 @@ description: Design, build, and verify original games on Spawn.co. Use for Spawn
 
 # Spawn game development
 
-Follow the user's requested deliverable and worker assignments. For an existing game, use the selected project or world, its applicable `AGENTS.md`, and the relevant brief or GDD sections. Use current files and observable behaviour to establish what exists. Reuse that inspection until the target, revision, or question changes.
+Follow the user's requested deliverable and worker assignments. For an existing game, use the selected project or world, its applicable `AGENTS.md`, and the relevant brief or GDD sections. Use current files and observable behaviour to establish what exists. Reuse that inspection until the target, revision, or question changes. For a new game, take the target and context from the new brief and project.
 
 **Default to Savi for Spawn builds.** When ownership is open, give Savi the largest coherent playable change, including mechanics, assets, UI, integration and first checks. Codex prepares the brief, checks the saved changes and sends focused corrections back through the creator. Honour explicit Codex or mixed assignments. For local-only work or a task Savi cannot perform, use the authorised direct route. Avoid duplicate implementation and parallel reviews.
 
@@ -14,9 +14,9 @@ Keep Codex usage low. Use one agent by default, read only relevant sections and 
 For **existing-world work**, use the [world access check](references/spawn-development.md#world-access-check) to resolve the world and ref, including from a planning workspace without a game checkout. If discovery or access is blocked, ask for the specific missing prerequisite **in the chat reply** and finish any independent brief-based work. For plan-only work, keep connection optional. Skip setup for standalone concepts, offline-only work and prompt drafting with no world-dependent follow-up.
 
 - **Concept, GDD, or milestone:** Use [game design](references/game-design.md) to make the next player-facing outcome concrete.
-- **Project inspection or direct implementation:** Use [Spawn development](references/spawn-development.md) to establish the engine, available capabilities, and edit or delivery path. Carry out authorised implementation and run applicable checks.
+- **Project inspection or direct implementation:** Use [Spawn development](references/spawn-development.md) to provision or reuse the selected world's Git checkout, establish the engine, and carry out authorised implementation and delivery.
 - **Savi prompt or mixed work:** Use [Savi collaboration](references/savi-collaboration.md). Include the shared handoff note request inside the copy-ready prompt. Stop at the prompt for a prompt-only request. Continue independent Codex work when mixed implementation is requested.
-- **Review or resume a handoff:** Read the plan or checkpoint for the world and Git target. If the workspace has no matching game checkout, use existing Spawn access to discover the canonical Git URL and fetch into a separate temporary Git repository before asking for files. Follow [verification](references/verification.md) for the saved note and targeted Git review. Honour creator-owned playtesting.
+- **Review or resume a handoff:** Read the plan or checkpoint for the world and Git target. Use the [game checkout workflow](references/spawn-development.md#open-or-create-the-game-checkout) to fetch the saved revision even from a planning-only folder. Follow [verification](references/verification.md) for the note and targeted Git review. Honour creator-owned playtesting.
 
 Resolve routine decisions within scope. Ask when target, access, assignments, or a material design choice genuinely blocks progress. Follow the [delivery authority and Git workflow](references/spawn-development.md#implement-and-deliver) for direct Codex changes. Preparing a prompt, sending it, seeing a change, and verifying the outcome are separate actions.
 
