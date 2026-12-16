@@ -18,12 +18,12 @@ Start with the matching row and reuse context already established in this chat. 
 | --- | --- |
 | Standalone concept or one-off offline prompt | Supplied brief |
 | Progress enquiry | Relevant `STATE.md` entry and its recorded verification scope |
-| Resume development | Current milestone and relevant active tasks in `STATE.md`, plus essential facts from `PROJECT.md` |
+| Resume development | Active checkpoint in `STATE.md`, essential facts from `PROJECT.md` as needed, and the linked milestone and design sections if the task depends on them |
 | Brainstorm for an existing game | Relevant `PROJECT.md` facts and applicable `DECISIONS.md` headings and entries. Consult specific gameplay or challenge sections as needed to avoid duplicating existing content or conflicting with established design |
 | Design question | Matching design decisions and relevant linked documentation sections as needed |
 | Savi has finished | Matching active checkpoint, relevant acceptance checks and [targeted saved Git evidence](verification.md#read-the-saved-change-first) |
 | Implementation or bug fix | Applicable project instructions, relevant architecture, affected source files and any task state that governs the work |
-| GDD planning | Current milestone and relevant GDD sections |
+| GDD planning | Supplied concept or design for initial planning. For continuation, start with `STATE.md` and follow the [milestone retrieval path](game-design.md#resume-and-maintain-a-milestone) |
 
 Stop retrieving and proceed once the available context reliably answers the request and covers required checks. Expand only to resolve a specific missing fact, ambiguity, dependency or verification requirement. Use direct paths and search by heading, system or handoff ID. Open only the sections needed, especially when memory already covers the rest.
 
@@ -33,8 +33,8 @@ When resuming or recommending next steps, carry forward applicable creator decis
 
 Initialise memory when explicitly requested or when a useful development checkpoint is reached and project-local writing is in scope. Start existing games from relevant docs, known chat context and verified evidence. Establish notes progressively for new games. Create only files that help now and leave unknown facts open.
 
-- **PROJECT.md** holds stable facts. Include the game and canonical world, checkout and verified credential-free Git target, engine and tooling, core loop, architecture, document pointers and creator preferences where known. Update when these facts change. Aim for roughly 300–500 words when warranted.
-- **STATE.md** holds the current position. Use headings for the milestone and active tasks, with stable task or handoff IDs. Capture expected outcomes, dependencies, blockers, creator-owned checks, and the next actionable step and owner, if any. Record creator holds at the scope they affect, including any stated resumption condition. Include the baseline where available and the last verified revision or snapshot with scope and evidence. For Savi work keep the note path, transfer status and links to the brief or acceptance checks. Keep detailed implementation reports in the shared tracked handoff note. Aim for roughly 200–400 words for routine projects.
+- **PROJECT.md** holds stable facts. Include the game and canonical world, checkout and verified credential-free Git target, engine and tooling, core loop, architecture, pointers to the GDD and roadmap if present, and creator preferences where known. Update when these facts change. Aim for roughly 300–500 words when warranted.
+- **STATE.md** holds the current position. Use headings for the active milestone and tasks, with stable milestone, task or handoff IDs and links to the roadmap where present. Capture blockers, outstanding creator-owned checks, and the next actionable step and owner, if any. Link to outcomes, dependencies and acceptance criteria where already recorded. Record creator holds at the scope they affect, including any stated resumption condition. Include the baseline where available and the last verified revision or snapshot with scope and evidence. For Savi work keep the note path, transfer status and links to the brief or acceptance checks. Keep detailed implementation reports in the shared tracked handoff note. Aim for roughly 200–400 words for routine projects.
 - **DECISIONS.md** holds lasting design or technical choices. Use a searchable heading per decision, such as `## Round reset — restore pickups from scene defaults`. Record the choice, rationale, affected systems, useful references and any superseding decision. Read only matching entries and their relevant successors.
 
 Update at meaningful transitions such as an agreed milestone, prepared or confirmed transfer, verified handoff, consequential choice (including a creator pause or deferral), implementation checkpoint, issue resolution or creator playtest result. Batch related changes. A prepared prompt stays prepared until transfer is confirmed by the creator or other evidence. Track transfer separately from reported completion and independent verification.

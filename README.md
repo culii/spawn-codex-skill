@@ -2,7 +2,7 @@
 
 `$spawn` helps Codex design, inspect, implement, and verify original games on Spawn.co. Use it to turn a game design document (GDD) into a playable milestone, edit an authorised checkout, write a copy-ready Savi prompt, or resume a mixed Codex and Savi handoff.
 
-Version 0.1.0 is instruction-based. Planning and prompt drafting can work offline from supplied context. Implementation requires an authorised checkout or supported editing access. The creator sends prompts in private Savi chat. Game design, progress, and handoff records belong with each game.
+The skill is instruction-based. Planning and prompt drafting can work offline from supplied context. Implementation requires an authorised checkout or supported editing access. The creator sends prompts in private Savi chat. Game design, progress, and handoff records belong with each game.
 
 ## Keeping Codex usage low
 
@@ -22,6 +22,10 @@ Private memory lives in `.spawn/` in a dedicated planning workspace or `.spawn/<
 
 Codex can reuse compatible private notes and create these files gradually. Ask `$spawn Initialise project memory for this game from the current plan and relevant evidence.` to start explicitly. During authorised work, Codex updates the relevant checkpoint in place so a new chat can pick up current status, including creator holds. Explicit read-only work leaves memory untouched. Routine progress can use recorded state alone, and saved-world reviews still fetch the verified Git ref. See the [project memory workflow](spawn/references/project-memory.md) for storage, retrieval and freshness rules.
 
+## Develop a game from a concept
+
+Start in conversation with the game you want to play. Codex can draft a lightweight GDD, reuse a supplied design, and turn approved scope into playable milestones. It expands the active milestone and retrieves its relevant design sections when needed. Small changes can work directly from the brief. In a dedicated planning workspace, new design files normally live at `design/GDD.md` and `design/MILESTONES.md`. Shared workspaces keep each game's design in its own private scope. [Game design and milestones](spawn/references/game-design.md)
+
 ## Install and update
 
 Copy the entire [`spawn/`](spawn/) folder from the desired release to one of these Codex discovery locations.
@@ -35,7 +39,8 @@ If the installation links to this repository's `spawn/` directory, checking out 
 
 ## Example requests
 
-- `$spawn Read the GDD and propose the smallest playable milestone for the storm-rescue loop.`
+- `$spawn Help me design a co-op game about repairing a drifting lighthouse. Start with a lightweight GDD and a first playable loop.`
+- `$spawn Use our existing GDD and checkpoint to expand M02 and draft one Savi handoff for the approved scope.`
 - `$spawn Draft a Savi prompt for a sorting belt named IntakeBelt. Ask Savi for a short change report.`
 - `$spawn Implement the scrap pickup counter in this checkout and run the relevant local checks. Keep the changes local.`
 - `$spawn Savi finished handoff belt-01. Verify IntakeBelt against the baseline and wire the counter once its pickup interface is present.`

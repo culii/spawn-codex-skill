@@ -15,11 +15,9 @@ For project continuity, use [project memory](references/project-memory.md#choose
 
 When the task requires world access, use the [world access check](references/spawn-development.md#world-access-check) to resolve the world and ref, including from a planning workspace without a game checkout. If access is blocked, ask for the specific missing prerequisite **in the chat reply** and finish independent brief-based work. Keep connection optional for planning and skip setup for offline work and prompt drafting with no world-dependent follow-up.
 
-- **Concept, GDD, or milestone:** Use [game design](references/game-design.md) to make the next player-facing outcome concrete.
+- **Concept, GDD, or roadmap:** Use [game design and milestones](references/game-design.md). For an initial plan, draft a lightweight GDD and a compact roadmap. Expand only the active or approaching milestone by default. Routine fixes and isolated features need no new planning documents.
 - **Checkout inspection or direct implementation:** Use [Spawn development](references/spawn-development.md) to provision or reuse the selected world's Git checkout, establish the engine, and carry out authorised implementation and delivery.
 - **Savi prompt or mixed work:** Use [Savi collaboration](references/savi-collaboration.md). Include the shared handoff note request inside the copy-ready prompt. Stop at the prompt for a prompt-only request. Continue independent Codex work when mixed implementation is requested.
 - **Review or resume a handoff:** Use current project state or the existing plan to resolve the handoff. Follow [verification](references/verification.md) for the saved revision, shared note and targeted Git review, including from a planning-only folder. Honour creator-owned playtesting.
 
 Resolve routine decisions within scope. Ask when target, access, assignments, or a material design choice genuinely blocks progress. Follow the [delivery authority and Git workflow](references/spawn-development.md#implement-and-deliver) for direct Codex changes. Preparing a prompt, sending it, seeing a change, and verifying the outcome are separate actions.
-
-Keep GDDs and private checkpoints in the game's planning workspace and use compatible existing documentation where practical.
