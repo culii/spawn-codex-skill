@@ -28,7 +28,7 @@ Start in conversation with the game you want to play. Codex can draft a lightwei
 
 ## Use Savi Lock In selectively
 
-Ask Codex whether a substantial build would benefit from Lock In, or tell it your current balance, reset details or confirmed use. When your allowance is shared across games, Codex can recover it from one private record at `~/.spawn/SAVI.md`. A recommendation or prepared prompt leaves the balance intact. You paste the prompt, review Savi's plan and decide whether to press Lock In. [Lock In workflow](spawn/references/savi-lock-in.md)
+When you start a game development project or Lock In becomes relevant, Codex can ask once for the count in Spawn Fuel and keep working while you reply. It keeps the count in private `~/.spawn/SAVI.md` and reuses it where the allowance applies. At zero it can record the displayed countdown, then ask for a fresh count the next time availability matters after the estimated reset. A recommendation or prepared prompt leaves the balance intact. You paste the prompt, review Savi's plan and decide whether to press Lock In. [Lock In workflow](spawn/references/savi-lock-in.md)
 
 ## Install and update
 
