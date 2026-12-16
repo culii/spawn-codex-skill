@@ -4,17 +4,27 @@
 
 Keep each worker's explicit scope. Order dependent work by the interface it needs. Codex can handle independent local work while waiting for a Savi deliverable. When both workers could edit the same files or objects, define who owns them for the current milestone and refresh evidence before integrating.
 
+By default, hand Savi a complete outcome from scene through gameplay, persistence, interface, integration and relevant checks. Include only the pieces that apply. Keep Codex's role to concise direction and evidence review unless assigned more. When Savi can fix a gap, return a targeted repair prompt. Avoid redoing Savi's checks if the evidence already answers the question. Reuse existing captures. Generate new references only when requested or needed for a specific design decision.
+
 Give the creator a copy-ready prompt per coherent change. Include the world or scene context, the player-visible outcome, the assigned work, exact names or interfaces when integration depends on them, constraints, and a few observable completion checks. Mark proposed names as proposed and distinguish them from current objects. For multiple prompts, state their order and attach only the references assigned to each. Consult the current editor constraints if prompt size or attachments affect the handoff.
 
-Use a short ID unique within the game, such as `belt-01`. Keep it stable for the same brief. Include it in the prompt and ask for one short report after the final prompt. If scope or expected output materially changes, issue a new ID and link it to the prior handoff where relevant.
+## Shared handoff note
+
+Use a short ID unique within the game, such as `belt-01`. Keep it stable for the same brief. If scope or expected output materially changes, issue a new ID and link it to the prior handoff. Use the existing tracked handoff file where available, otherwise prefer `SPAWN_HANDOFF.md` at the game root if the world permits project notes. For offline drafting state the fallback. Keep the note out of runtime assets and player data.
+
+Include this request in the actual Savi prompt, substituting the ID and path. Ask for one note in the normal save, with no extra push just for documentation.
 
 ```text
-SPAWN RETURN <handoff-id>
-Status: complete / partial / blocked
-Changes by prompt: changed files, object names or IDs, and interfaces
-Checks and results:
-Remaining work or deviations:
-Integration notes and saved revision if available:
+With the final changes, update <note-path> in the game project. Keep the
+entry short, replace only this handoff's entry and preserve other open work.
+If you control the commit message, include [<handoff-id>] and the outcome.
+If project notes are unsupported, return the same details in chat instead.
+
+SPAWN RETURN <handoff-id> · complete / partial / blocked
+Changed and why — paths, object IDs, interfaces and relevant values
+Checked — actual Player Mode results, staged or time-skipped checks, untested cases
+Open — remaining work, deviations and next owner
+Revision — starting revision and any known saved revision
 ```
 
 ## Transfer and resume
@@ -23,4 +33,4 @@ Spawn's documented agent interface provides no private Savi chat endpoint. The c
 
 For work that spans turns, use an existing game-local notes file or, when useful and permitted, a compact checkpoint in the game's docs. Record the handoff ID, target and baseline revision or snapshot, requested outcomes, expected interfaces, transfer status, and next dependent action. Record the revision and checks that support completion when known. Keep credentials and unnecessary chat text out of the record. If you cannot write there, give the creator a short checkpoint they can carry forward.
 
-A user saying Savi finished is enough to start checking. A pasted report is optional and serves as evidence about where to look. Follow [verification](verification.md) to decide whether to integrate, wait for accessible evidence, or prepare a focused repair. The skill resumes when invoked. Any ongoing monitoring needs separately authorised tooling.
+A user saying Savi finished is enough to start checking. Look for the note on the saved game revision before asking for a pasted report. Follow [verification](verification.md). When Codex finishes an authorised change, update the same entry with its own contribution, evidence and next owner. For read-only reviews keep the record in the reply. The skill resumes when invoked. Any ongoing monitoring needs separately authorised tooling.
