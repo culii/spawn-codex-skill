@@ -1,5 +1,14 @@
 # Spawn development
 
+## World access check
+
+1. Look for a selected world link or `@owner/world`, a game-local checkpoint or an existing checkout with a matching Spawn remote. Avoid displaying credentials in remote URLs. A game title or folder name alone cannot identify the world. Reuse a known target across turns. Resolve conflicting targets before accessing a world.
+2. If the target is missing, ask once in the creator-facing reply, outside the Savi prompt. For example, “Before you send this to Savi, can you share the Scrap Swarm game link or @owner/world so I can check access and record the starting revision?” Explain what is still unverified. Continue with any independent deliverables. Respect a declined or deferred connection.
+3. When authorised to inspect the world, reuse the existing signed-in agent through the supported client or authenticated read-only `GET /api/agent/v1/me`. Match the intended world, permissions and ref. A public game link identifies the target. Editor access needs separate evidence. For a mixed handoff, capture the starting revision before scene changes where possible. If work already began, label any missing baseline honestly.
+4. If the existing agent lacks build access, ask the creator to add its verified `@@handle` via the world's Crew sheet or supply the world's one-time build invite. If an existing linked agent has lost access to its credential, use Spawn's Reconnect flow. For first-time setup, request the world-specific invite only when needed. Never request a durable token in chat. Use the [agent guide](https://www.spawn.co/llms.txt) for current steps.
+
+Report only the next needed action. Avoid repeated setup prompts for the same unresolved request. Connecting for inspection does not authorise creating an account, joining a play session, sending a build request, editing or publishing. Respect the original scope when the creator supplies the target.
+
 ## Establish the work surface
 
 For local work, anchor the task to the intended checkout and inspect its applicable `AGENTS.md`, current revision, working tree, and relevant entry points. Preserve existing user edits and use the project's engine and patterns. Concept work can start from a brief alone. For remote work, bind the intended world ID or address, Git URL and ref, and current account's access using the checkout or Spawn's authorised account and access information. Check these again when the target changes or before remote writes if the state may have changed.
