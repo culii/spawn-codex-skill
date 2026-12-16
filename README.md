@@ -26,6 +26,10 @@ Codex can reuse compatible private notes and create these files gradually. Ask `
 
 Start in conversation with the game you want to play. Codex can draft a lightweight GDD, reuse a supplied design, and turn approved scope into playable milestones. It expands the active milestone and retrieves its relevant design sections when needed. Small changes can work directly from the brief. In a dedicated planning workspace, new design files normally live at `design/GDD.md` and `design/MILESTONES.md`. Shared workspaces keep each game's design in its own private scope. [Game design and milestones](spawn/references/game-design.md)
 
+## Use Savi Lock In selectively
+
+Ask Codex whether a substantial build would benefit from Lock In, or tell it your current balance, reset details or confirmed use. When your allowance is shared across games, Codex can recover it from one private record at `~/.spawn/SAVI.md`. A recommendation or prepared prompt leaves the balance intact. You paste the prompt, review Savi's plan and decide whether to press Lock In. [Lock In workflow](spawn/references/savi-lock-in.md)
+
 ## Install and update
 
 Copy the entire [`spawn/`](spawn/) folder from the desired release to one of these Codex discovery locations.
@@ -41,6 +45,8 @@ If the installation links to this repository's `spawn/` directory, checking out 
 
 - `$spawn Help me design a co-op game about repairing a drifting lighthouse. Start with a lightweight GDD and a first playable loop.`
 - `$spawn Use our existing GDD and checkpoint to expand M02 and draft one Savi handoff for the approved scope.`
+- `$spawn Would this multiplayer milestone benefit from Lock In? Give me the prompt you recommend.`
+- `$spawn I used a Lock In for handoff rescue-02. Savi says I have one left after that use.`
 - `$spawn Draft a Savi prompt for a sorting belt named IntakeBelt. Ask Savi for a short change report.`
 - `$spawn Implement the scrap pickup counter in this checkout and run the relevant local checks. Keep the changes local.`
 - `$spawn Savi finished handoff belt-01. Verify IntakeBelt against the baseline and wire the counter once its pickup interface is present.`

@@ -1,6 +1,6 @@
 ---
 name: spawn
-description: Design, build, verify, and resume original games on Spawn.co. Use for Spawn world connections, game concepts, GDDs, playable milestones, game repository edits, project memory, Savi prompts, and mixed Codex and Savi handoffs.
+description: Design, build, verify, and resume original games on Spawn.co. Use for Spawn world connections, game concepts, GDDs, playable milestones, game repository edits, project memory, Savi prompts and Lock In, and mixed Codex and Savi handoffs.
 ---
 
 # Spawn game development
@@ -19,5 +19,6 @@ When the task requires world access, use the [world access check](references/spa
 - **Checkout inspection or direct implementation:** Use [Spawn development](references/spawn-development.md) to provision or reuse the selected world's Git checkout, establish the engine, and carry out authorised implementation and delivery.
 - **Savi prompt or mixed work:** Use [Savi collaboration](references/savi-collaboration.md). Include the shared handoff note request inside the copy-ready prompt. Stop at the prompt for a prompt-only request. Continue independent Codex work when mixed implementation is requested.
 - **Review or resume a handoff:** Use current project state or the existing plan to resolve the handoff. Follow [verification](references/verification.md) for the saved revision, shared note and targeted Git review, including from a planning-only folder. Honour creator-owned playtesting.
+- **Savi Lock In:** Use [resource memory](references/savi-lock-in.md) for creator updates, comparisons where a deeper Savi pass could materially help, or a handoff with a specific Lock In signal. Skip it for unrelated work.
 
 Resolve routine decisions within scope. Ask when target, access, assignments, or a material design choice genuinely blocks progress. Follow the [delivery authority and Git workflow](references/spawn-development.md#implement-and-deliver) for direct Codex changes. Preparing a prompt, sending it, seeing a change, and verifying the outcome are separate actions.

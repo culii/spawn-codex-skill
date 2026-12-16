@@ -8,6 +8,8 @@ By default, hand Savi a complete outcome from scene through gameplay, persistenc
 
 Give the creator a copy-ready prompt per coherent change. For milestone work, use the [active milestone and linked design sections](game-design.md#resume-and-maintain-a-milestone). Include the world or scene context, the player-visible outcome, the assigned work, exact names or interfaces when integration depends on them, constraints, and a few observable completion checks. Mark proposed names as proposed and distinguish them from current objects. Delegate routine implementation choices to Savi. For multiple prompts, state their order and attach only the references assigned to each. Consult the current editor constraints if prompt size or attachments affect the handoff.
 
+For a plausible deeper pass, check [Lock In recommendation and accounting](savi-lock-in.md#recommend-a-lock-in) before adding `/lock-in`. Use the same handoff ID and shared note request. A saved change or ordinary completion signal establishes neither activation nor consumption.
+
 ## Shared handoff note
 
 Use a short ID unique within the game, such as `belt-01`. Keep it stable for the same brief. If scope or expected output materially changes, issue a new ID and link it to the prior handoff. Use the existing tracked handoff file where available, otherwise prefer `SPAWN_HANDOFF.md` at the game root if the world permits project notes. For offline drafting state the fallback. Keep the note out of runtime assets and player data.
