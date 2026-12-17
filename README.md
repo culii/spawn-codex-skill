@@ -24,13 +24,15 @@ Codex can reuse compatible private notes and create these files gradually. Ask `
 
 ## Develop a game from a concept
 
-Start in conversation with the game you want to play. Codex can draft a lightweight GDD, reuse a supplied design, and turn approved scope into playable milestones. It expands the active milestone and retrieves its relevant design sections when needed. Small changes can work directly from the brief. In a dedicated planning workspace, new design files normally live at `design/GDD.md` and `design/MILESTONES.md`. Shared workspaces keep each game's design in its own private scope. [Game design and milestones](spawn/references/game-design.md)
+Start in conversation with the game you want to play. Codex adopts the name you give it or asks once while planning continues under **Untitled**. You can name or rename it later in the local plan while keeping the same world and checkout. Codex can draft a lightweight GDD, reuse a supplied design, and turn approved scope into playable milestones. Small changes can work directly from the brief. In a dedicated planning workspace, new design files normally live at `design/GDD.md` and `design/MILESTONES.md`. Shared workspaces keep each game's design in its own private scope. [Game design and milestones](spawn/references/game-design.md)
 
 When the initial plan is ready or implementation is approaching, Codex checks whether the project already has a Spawn connection. If it needs one, create a blank Spawn world if necessary, open its **Code** page, and paste the copied builder invitation prompt into the same chat. An authorised connection gives the existing agent editor access and prepares a dedicated local checkout. You can defer connection and continue planning. [World connection onboarding](spawn/references/spawn-development.md#world-connection-onboarding)
 
+Once you approve the plan and authorise development, Codex selects eligible work, expands relevant design sections, and prepares a Savi assignment. On completion it checks the saved build against the milestone criteria, records outstanding checks, and prepares the next eligible assignment or a focused repair. Independent work can proceed while creator playtesting is pending. Work that needs those results waits. “What's next?” gives you a status answer. “Continue development” advances authorised work. [Ongoing milestone progression](spawn/references/milestone-progression.md)
+
 ## Use Savi Lock In selectively
 
-When you start a game development project or Lock In becomes relevant, Codex can ask once for the count in Spawn Fuel and keep working while you reply. It keeps the count in private `~/.spawn/SAVI.md` and reuses it where the allowance applies. At zero it can record the displayed countdown, then ask for a fresh count the next time availability matters after the estimated reset. A recommendation or prepared prompt leaves the balance intact. You paste the prompt, review Savi's plan and decide whether to press Lock In. [Lock In workflow](spawn/references/savi-lock-in.md)
+When you start a game development project or Lock In becomes relevant, Codex can ask once for the count in Spawn Fuel and keep working while you reply. It keeps the count in private `~/.spawn/SAVI.md` and reuses it where the allowance applies. At zero it can record the countdown and prepare suitable standard work. When a deeper pass is worthwhile and availability is confirmed, the copy-ready prompt starts with `/lock-in`. Preparing it leaves the balance intact. You paste the prompt, review Savi's plan and decide whether to press Lock In. [Lock In workflow](spawn/references/savi-lock-in.md)
 
 ## Install and update
 
@@ -46,7 +48,11 @@ If the installation links to this repository's `spawn/` directory, checking out 
 ## Example requests
 
 - `$spawn Help me design a co-op game about repairing a drifting lighthouse. Start with a lightweight GDD and a first playable loop.`
-- `$spawn Use our existing GDD and checkpoint to expand M02 and draft one Savi handoff for the approved scope.`
+- `$spawn The GDD and roadmap are approved. Let's start development.`
+- `$spawn Savi has finished. Continue development.`
+- `$spawn What's next?`
+- `$spawn I finished playtesting. The repair objective was clear, but the touch controls felt cramped. Fix the outstanding issues.`
+- `$spawn Review Savi's latest handoff only.`
 - `$spawn Would this multiplayer milestone benefit from Lock In? Give me the prompt you recommend.`
 - `$spawn I used a Lock In for handoff rescue-02. Savi says I have one left after that use.`
 - `$spawn Draft a Savi prompt for a sorting belt named IntakeBelt. Ask Savi for a short change report.`
