@@ -2,13 +2,23 @@
 
 ## Assign and prepare
 
-Keep each worker's explicit scope. Order dependent work by the interface it needs. Codex can handle independent local work while waiting for a Savi deliverable. When both workers could edit the same files or objects, define who owns them for the current milestone and refresh evidence before integrating.
+Keep each worker's explicit scope. Order dependent work by the interface it needs. Codex can handle independent authorised local work while waiting for a Savi deliverable. When both workers could edit the same files or objects, define who owns them for the current milestone and refresh evidence before integrating.
 
-By default, hand Savi a complete outcome from scene through gameplay, persistence, interface, integration and relevant checks. Include only the pieces that apply. Keep Codex's role to concise direction and evidence review unless assigned more. When Savi can fix a gap, return a targeted repair prompt. Avoid redoing Savi's checks if the evidence already answers the question. Reuse existing captures. Generate new references only when requested or needed for a specific design decision.
+Consider the whole milestone first. Give Savi the largest coherent playable outcome she can reasonably build and verify, including applicable environments, gameplay and scripts, art, UI and feedback, audio, controls, multiplayer, persistence, integration, initial checks, routine debugging and reporting. Split only when dependencies, integration risk, platform or prompt limits, independent complex systems, demonstrated delivery problems or an intervening creator decision justify it. Record the order and prepare only the next actionable package unless the creator requests more.
 
-Give the creator a copy-ready prompt per coherent change. For milestone work, use the [active milestone and linked design sections](game-design.md#resume-and-maintain-a-milestone). Include the world or scene context, the player-visible outcome, the assigned work, exact names or interfaces when integration depends on them, constraints, and a few observable completion checks. Mark proposed names as proposed and distinguish them from current objects. Delegate routine implementation choices to Savi. For multiple prompts, state their order and attach only the references assigned to each. Consult the current editor constraints if prompt size or attachments affect the handoff.
+Give the creator one concise, copy-ready prompt per package. For milestone work, use the active criteria and linked design sections. Include the world or scene context, intended player experience, essential requirements, relevant existing systems, integration names and interfaces, constraints, scope boundaries and observable acceptance checks. Label proposed names so Savi can tell which objects exist. Delegate routine implementation choices and use pseudocode or detailed object structures only when a real constraint calls for them. Use the shared report below for routine handoffs.
 
-For a plausible deeper pass, check [Lock In recommendation and accounting](savi-lock-in.md#recommend-a-lock-in) before adding `/lock-in`. Use the same handoff ID and shared note request. A saved change or ordinary completion signal establishes neither activation nor consumption.
+### Use resources Savi can access
+
+Savi works in her Spawn development environment. Ask her to inspect the current game and use her available engine references and native tools. Codex's `AGENTS.md`, private `.spawn/` notes, GDDs, roadmaps, local checkouts and paths, Git tools, external sites and attachments may be unavailable to Savi. Keep applicable instructions binding on Codex. Extract the requirements, interfaces and constraints Savi needs into the prompt itself. Reference shared documents or attachments only when Savi's access is established or the prompt provides an adequate fallback. Treat differences in file visibility and revisions as possible and use the tracked note or chat fallback below.
+
+For a plausible deeper pass, follow [Lock In recommendation and accounting](savi-lock-in.md#recommend-a-lock-in) when rendering the prompt. Standard and deeper assignments both use the same handoff format.
+
+### Repair demonstrated gaps
+
+Return suitable repairs to Savi first. Batch related verified defects and include the intended and observed behaviour, concise evidence, the required correction, constraints that preserve working functionality, and focused acceptance checks. Reuse context Savi can access and repeat original requirements only when they help the repair. Use a new attempt ID linked to the prior handoff and keep the milestone baseline and relevant verified evidence.
+
+Switch to Codex diagnosis when prior attempts demonstrate a recurring failure, Savi lacks a necessary capability, the issue needs architecture or precise repository investigation, or the creator assigns it to Codex. Let the failure evidence and likely efficiency guide escalation. Direct implementation and delivery follow the creator's scope and the [Git workflow](spawn-development.md#implement-and-deliver).
 
 ## Shared handoff note
 
@@ -35,4 +45,4 @@ Spawn's documented agent interface provides no private Savi chat endpoint. The c
 
 For work that spans chats, keep the active handoff in [private project state](project-memory.md#keep-a-compact-record). Record its ID, target, baseline, transfer status, acceptance checks or their location, shared note path and next dependent action. Keep Savi's detailed implementation report in the tracked handoff note. Update the private checkpoint at authorised transitions or give the creator a compact carry-forward record when writing is out of scope.
 
-A user saying Savi finished is enough to start checking. Look for the note on the saved game revision before asking for a pasted report. Follow [verification](verification.md). When Codex finishes an authorised change, update the same entry with its own contribution, evidence and next owner. For read-only reviews keep the record in the reply. The skill resumes when invoked. Any ongoing monitoring needs separately authorised tooling.
+A user saying Savi finished is enough to start checking. Look for the note on the saved game revision before asking for a pasted report. Follow [verification](verification.md). When Codex finishes an authorised change, update the same entry with its own contribution, evidence and next owner. For read-only reviews keep the record in the reply. Resume on a supported creator interaction.
