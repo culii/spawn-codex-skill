@@ -26,6 +26,8 @@ Codex can reuse compatible private notes and create these files gradually. Ask `
 
 Start in conversation with the game you want to play. Codex can draft a lightweight GDD, reuse a supplied design, and turn approved scope into playable milestones. It expands the active milestone and retrieves its relevant design sections when needed. Small changes can work directly from the brief. In a dedicated planning workspace, new design files normally live at `design/GDD.md` and `design/MILESTONES.md`. Shared workspaces keep each game's design in its own private scope. [Game design and milestones](spawn/references/game-design.md)
 
+When the initial plan is ready or implementation is approaching, Codex checks whether the project already has a Spawn connection. If it needs one, create a blank Spawn world if necessary, open its **Code** page, and paste the copied builder invitation prompt into the same chat. An authorised connection gives the existing agent editor access and prepares a dedicated local checkout. You can defer connection and continue planning. [World connection onboarding](spawn/references/spawn-development.md#world-connection-onboarding)
+
 ## Use Savi Lock In selectively
 
 When you start a game development project or Lock In becomes relevant, Codex can ask once for the count in Spawn Fuel and keep working while you reply. It keeps the count in private `~/.spawn/SAVI.md` and reuses it where the allowance applies. At zero it can record the displayed countdown, then ask for a fresh count the next time availability matters after the estimated reset. A recommendation or prepared prompt leaves the balance intact. You paste the prompt, review Savi's plan and decide whether to press Lock In. [Lock In workflow](spawn/references/savi-lock-in.md)

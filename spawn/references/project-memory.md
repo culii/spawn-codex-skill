@@ -18,6 +18,7 @@ Start with the matching row and reuse context already established in this chat. 
 | --- | --- |
 | Standalone concept or one-off offline prompt | Supplied brief |
 | Progress enquiry | Relevant `STATE.md` entry and its recorded verification scope |
+| World connection or invitation | Relevant `STATE.md` connection checkpoint and `PROJECT.md` world, agent and checkout facts |
 | Resume development | Active checkpoint in `STATE.md`, essential facts from `PROJECT.md` as needed, and the linked milestone and design sections if the task depends on them |
 | Brainstorm for an existing game | Relevant `PROJECT.md` facts and applicable `DECISIONS.md` headings and entries. Consult specific gameplay or challenge sections as needed to avoid duplicating existing content or conflicting with established design |
 | Design question | Matching design decisions and relevant linked documentation sections as needed |
@@ -38,6 +39,8 @@ Initialise memory when explicitly requested or when a useful development checkpo
 - **DECISIONS.md** holds lasting design or technical choices. Use a searchable heading per decision, such as `## Round reset — restore pickups from scene defaults`. Record the choice, rationale, affected systems, useful references and any superseding decision. Read only matching entries and their relevant successors.
 
 Update at meaningful transitions such as an agreed milestone, prepared or confirmed transfer, verified handoff, consequential choice (including a creator pause or deferral), implementation checkpoint, issue resolution or creator playtest result. Batch related changes. A prepared prompt stays prepared until transfer is confirmed by the creator or other evidence. Track transfer separately from reported completion and independent verification.
+
+For [world connection onboarding](spawn-development.md#world-connection-onboarding), use the existing planning-project identity until the world is verified. Keep invitation requested, deferred or verified access and any remaining checkout work in `STATE.md`, with verification time and evidence where known. Keep the verified world identity, public agent handle, credential-free remote, ref, checkout and engine in `PROJECT.md`, and the initial fetched revision in state. Keep existing design pointers. Save no invitation code, raw invitation text or credential.
 
 Revise the matching entry in place. Reconcile superseded wording throughout the entry and in any affected milestone summary, including the next action, so each reflects the same current position. For example, if the creator defers manual playtesting, replace any superseded language that still treats confirmation or playtesting as the next step. Keep valid historical evidence with its revision and scope. Preserve unrelated active tasks, including work owned by other workers. Keep each fact in its owning file and link to existing detail where needed.
 
