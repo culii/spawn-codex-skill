@@ -1,5 +1,11 @@
 # Game design and playable milestones
 
+## Establish the game name
+
+When establishing a genuinely new development project, adopt a name supplied in the creator's brief. If none is supplied, ask once, “What would you like to call the game? We can keep it Untitled for now.” Use **Untitled** provisionally and continue independent planning in the same interaction. Combine the question with other onboarding already due where useful. Record that it was asked, deferred or resolved in [project memory](project-memory.md#locate-the-games-notes) when writing is in scope, or carry it in the chat checkpoint. An unanswered or deferred question stays closed until the creator returns to naming. Offer working titles when requested or useful and label them as suggestions until the creator selects one. For existing projects reuse the established display name.
+
+When the creator names or renames the game, update its display identity in private project memory and the relevant local planning, GDD and roadmap headings in place. Preserve historical handoff identifiers, planning and checkout paths, world ID, verified Git connection and ref. Local naming leaves the Spawn world name, URL and remote metadata intact. Changing those requires applicable creator authority.
+
 ## Start from the creator's concept or existing design
 
 Develop the original concept in ordinary conversation. Start with the player fantasy, repeated action and feedback, the choice or pressure that makes it interesting, and how a session starts, ends and restarts. Offer a lightweight draft even when some details are open. Ask only about choices that materially affect the game's identity, feasibility, scope or intended experience. Resolve minor details within scope and flag consequential assumptions. Surface engine-dependent ideas for focused feasibility checks before relying on them.
