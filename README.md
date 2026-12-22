@@ -1,62 +1,74 @@
-# Spawn Codex skill
+# Spawn Codex Skill
 
-`$spawn` helps Codex design, inspect, implement, and verify original games on Spawn.co. Use it to turn a game design document (GDD) into a playable milestone, edit an authorised checkout, write a copy-ready Savi prompt, or resume a mixed Codex and Savi handoff.
+Turn a game idea into a playable milestone, hand it to Savi (Spawn’s in-world builder), and review the saved changes from a fresh Codex chat.
 
-The skill is instruction-based. Planning and prompt drafting can work offline from supplied context. Implementation requires an authorised checkout or supported editing access. The creator sends prompts in private Savi chat. Game design, progress, and handoff records belong with each game.
+The hard part of switching between two AI tools is knowing what actually shipped. This skill gives each assignment a handoff ID, records the starting Git revision and checks the saved build against the original acceptance criteria. It keeps playtest questions open until someone has tried the game.
 
-## Keeping Codex usage low
+## Try it with a game idea
 
-By default Savi handles a complete gameplay change, including visuals, integration and first checks. Codex prepares a focused prompt and reviews the saved work when you return. Explicit assignments override this split. The skill leaves the model and reasoning controls to you.
+After [installation](#installation), open Codex in a planning folder and enter the following prompt. You can try this step offline with your own brief.
 
-Savi is asked to include a short entry in the game's existing tracked handoff note or `SPAWN_HANDOFF.md` with the normal save. Say `$spawn Savi finished belt-01` to resume. Codex checks the note, commit history and relevant changes first. If notes are unsupported, Git can still be enough. Browser inspection and replaying tests are optional when evidence already covers the request.
+> $spawn Design a co-op game called Last Light. Two lighthouse keepers must find a fuse and restart the beacon before a ship reaches the rocks. Give me the smallest playable milestone and three ways to test it.
 
-## Resume across chats
+A first milestone could cover the entire rescue in one room. Here’s how a handoff for `beacon-01` might look.
 
-Open Codex in the same game planning workspace and invoke `$spawn`. Use a world or handoff ID when several are active. For a single matching handoff, `$spawn Savi has finished. Check the changes.` is enough to start a Git review. The creator still sends the prompt, and the game's tracked handoff note remains the shared implementation report.
+| Acceptance criterion | Evidence to look for |
+| --- | --- |
+| Either player can pick up the fuse | Two players try to collect it at once. Only one receives it. |
+| Installing the fuse restores the beacon | Both clients show the light and the same rescue outcome. |
+| A new round resets the puzzle | The fuse returns to its starting point and the beacon turns off. |
 
-Private memory lives in `.spawn/` in a dedicated planning workspace or `.spawn/<owner>/<world>/` in a shared one. A game checkout can use its existing private planning workspace or, when none is known, the private root at `~/.spawn/projects/<owner>/<world>/`. Memory stays outside Spawn delivery checkouts and routine commits or pushes.
+Once you approve the plan and connect a Spawn world, ask Codex to prepare the build.
 
-- `PROJECT.md` keeps stable game, tooling and documentation context.
-- `STATE.md` keeps the current milestone, active handoff and task status, verification scope and next action.
-- `DECISIONS.md` keeps consequential decisions under searchable headings.
+> $spawn Start development on beacon-01. Give me one prompt for Savi covering the puzzle, multiplayer state and reset behaviour.
 
-Codex can reuse compatible private notes and create these files gradually. Ask `$spawn Initialise project memory for this game from the current plan and relevant evidence.` to start explicitly. During authorised work, Codex updates the relevant checkpoint in place so a new chat can pick up current status, including creator holds. Explicit read-only work leaves memory untouched. Routine progress can use recorded state alone, and saved-world reviews still fetch the verified Git ref. See the [project memory workflow](spawn/references/project-memory.md) for storage, retrieval and freshness rules.
+Paste the prompt into private Savi chat. When Savi saves the work, open the same planning folder in a new Codex chat.
 
-## Develop a game from a concept
+> $spawn Savi finished beacon-01. Review the saved changes and tell me what still needs playtesting.
 
-Start in conversation with the game you want to play. Codex adopts the name you give it or asks once while planning continues under **Untitled**. You can name or rename it later in the local plan while keeping the same world and checkout. Codex can draft a lightweight GDD, reuse a supplied design, and turn approved scope into playable milestones. Small changes can work directly from the brief. In a dedicated planning workspace, new design files normally live at `design/GDD.md` and `design/MILESTONES.md`. Shared workspaces keep each game's design in its own private scope. [Game design and milestones](spawn/references/game-design.md)
+Codex can inspect the reset logic in Git and flag a missing fuse respawn. Confirming what both players see still requires a multiplayer session. If the saved build needs a repair, Codex can prepare a follow-up using the same acceptance criteria.
 
-When the initial plan is ready or implementation is approaching, Codex checks whether the project already has a Spawn connection. If it needs one, create a blank Spawn world if necessary, open its **Code** page, and paste the copied builder invitation prompt into the same chat. An authorised connection gives the existing agent editor access and prepares a dedicated local checkout. You can defer connection and continue planning. [World connection onboarding](spawn/references/spawn-development.md#world-connection-onboarding)
+## How it works
 
-Once you approve the plan and authorise development, Codex selects eligible work, expands relevant design sections, and prepares a Savi assignment. On completion it checks the saved build against the milestone criteria, records outstanding checks, and prepares the next eligible assignment or a focused repair. Independent work can proceed while creator playtesting is pending. Work that needs those results waits. “What's next?” gives you a status answer. “Continue development” advances authorised work. [Ongoing milestone progression](spawn/references/milestone-progression.md)
+This is an instruction-based Codex skill. The [entry point](spawn/SKILL.md) routes each request to focused Markdown guides. The skill has no package dependencies or background service.
 
-## Use Savi Lock In selectively
+| Design decision | Implementation |
+| --- | --- |
+| Keep scope explicit | [Game design](spawn/references/game-design.md) turns a brief into playable milestones. [Progression rules](spawn/references/milestone-progression.md) track dependencies, creator holds and previously prepared assignments. |
+| Preserve context across chats | [Project memory](spawn/references/project-memory.md) separates stable project facts, current state and decisions. A handoff ID links the private checkpoint to the game’s shared change report. |
+| Verify the right build | [World access and Git](spawn/references/spawn-development.md) resolve the authorised world, checkout and Git ref. [Verification](spawn/references/verification.md) compares the saved revision with the baseline and records the limits of each check. |
+| Coordinate the two tools | [Savi collaboration](spawn/references/savi-collaboration.md) groups related edits into one assignment. The creator sends prompts and decides whether to activate [Lock In](spawn/references/savi-lock-in.md). |
 
-When you start a game development project or Lock In becomes relevant, Codex can ask once for the count in Spawn Fuel and keep working while you reply. It keeps the count in private `~/.spawn/SAVI.md` and reuses it where the allowance applies. At zero it can record the countdown and prepare suitable standard work. When a deeper pass is worthwhile and availability is confirmed, the copy-ready prompt starts with `/lock-in`. Preparing it leaves the balance intact. You paste the prompt, review Savi's plan and decide whether to press Lock In. [Lock In workflow](spawn/references/savi-lock-in.md)
+## Installation
 
-## Install and update
+1. Download or clone this repository. Copy the entire [spawn folder](spawn/) to one of the locations below.
+2. Check that `SKILL.md` sits directly inside the installed `spawn/` folder.
+3. Open Codex in your project and type `$spawn`. Restart Codex if the skill does not appear.
 
-Copy the entire [`spawn/`](spawn/) folder from the desired release to one of these Codex discovery locations.
+| Scope | Installation path |
+| --- | --- |
+| All projects on macOS or Linux | `~/.agents/skills/spawn/` |
+| All projects on Windows | `%USERPROFILE%\.agents\skills\spawn\` |
+| One repository | `<game-repo>/.agents/skills/spawn/` |
 
-- **User-wide** — `~/.agents/skills/spawn/` (`%USERPROFILE%\.agents\skills\spawn\` on Windows).
-- **One game repository** — `<game-repo>/.agents/skills/spawn/`.
+To update, replace the installed folder with the latest copy. If you linked it to this checkout, switching revisions updates the installed skill. Keep one active copy per project. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
-Make sure `SKILL.md` is directly inside the installed `spawn/` directory. Open Codex in the game project and type `$spawn` to select the skill. If the skill does not appear, restart Codex. To update, check out the desired release of this repository and replace the installed `spawn/` folder with its complete copy. If you use both discovery locations, keep one active copy per game to avoid duplicate entries. [Official Codex skill guide](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+## Connect a world and resume work
 
-If the installation links to this repository's `spawn/` directory, checking out the desired version here updates the linked installation directly.
+Planning can start with a local brief. To work on a saved build, use an authorised checkout or connect a world through its **Code** page. Copy the builder invitation prompt into the Codex chat when requested. Accepting it grants the agent editor access. Keep invitations and tokens out of project files. [World connection guide](spawn/references/spawn-development.md#world-connection-onboarding)
 
-## Example requests
+By default, Savi handles gameplay implementation. You can also assign local work directly to Codex.
 
-- `$spawn Help me design a co-op game about repairing a drifting lighthouse. Start with a lightweight GDD and a first playable loop.`
-- `$spawn The GDD and roadmap are approved. Let's start development.`
-- `$spawn Savi has finished. Continue development.`
-- `$spawn What's next?`
-- `$spawn I finished playtesting. The repair objective was clear, but the touch controls felt cramped. Fix the outstanding issues.`
-- `$spawn Review Savi's latest handoff only.`
-- `$spawn Would this multiplayer milestone benefit from Lock In? Give me the prompt you recommend.`
-- `$spawn I used a Lock In for handoff rescue-02. Savi says I have one left after that use.`
-- `$spawn Draft a Savi prompt for a sorting belt named IntakeBelt. Ask Savi for a short change report.`
-- `$spawn Implement the scrap pickup counter in this checkout and run the relevant local checks. Keep the changes local.`
-- `$spawn Savi finished handoff belt-01. Verify IntakeBelt against the baseline and wire the counter once its pickup interface is present.`
+- `$spawn Implement the fuse pickup in this checkout, run the relevant checks and keep the changes local.`
+- `$spawn What’s next?` reads the checkpoint and reports progress.
+- `$spawn Continue development.` advances eligible work within the approved plan.
 
-See [Spawn's agent guide](https://www.spawn.co/llms.txt) for the current platform capabilities.
+### Where project data lives
+
+- **Private planning workspace** — `.spawn/` holds `PROJECT.md`, `STATE.md` and `DECISIONS.md`. Shared workspaces use `.spawn/<owner>/<world>/`. With only a game checkout, the fallback is `~/.spawn/projects/<owner>/<world>/`.
+- **Game repository** — Savi can record the handoff ID and changes in an existing tracked note or `SPAWN_HANDOFF.md`. Git history can also support review when a note is unavailable.
+- **Optional usage tracking** — Codex can record the Lock In balance you report in `~/.spawn/SAVI.md`. You confirm usage and refills.
+
+## Licence
+
+[MIT](LICENSE) © 2026 culii
